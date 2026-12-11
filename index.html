@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuizVerse – The Ultimate Quiz Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <main class="app">
+
+    <!-- WELCOME SCREEN -->
+    <section id="home" class="screen active">
+      <div class="card">
+        <div class="brand">
+          <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#g)"/><path d="M19 18a5 5 0 1 1 7 4.6c-1.4.6-2 1.6-2 3V28M24 33v.5" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
+          <div>
+            <h1>QuizVerse</h1>
+            <p class="muted">The Ultimate Quiz Challenge</p>
+          </div>
+        </div>
+        <p class="intro">Pick a topic, beat the clock and see how far your knowledge takes you.</p>
+        <p class="best">Best score: <strong id="bestScore">No games yet</strong></p>
+
+        <div class="settings">
+          <label>Category
+            <select id="category">
+              <option value="gk">General Knowledge</option>
+              <option value="science">Science</option>
+              <option value="tech">Technology</option>
+              <option value="cs">Computer Science</option>
+              <option value="sports">Sports</option>
+              <option value="history">History</option>
+            </select>
+          </label>
+          <label>Difficulty
+            <select id="difficulty">
+              <option value="easy">Easy (30s)</option>
+              <option value="medium">Medium (25s)</option>
+              <option value="hard">Hard (20s)</option>
+            </select>
+          </label>
+          <label>Questions
+            <select id="count">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="15">15</option>
+            </select>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="soundToggle" checked>
+            <span class="slider"></span> Sound effects
+          </label>
+        </div>
+
+        <button id="startBtn" class="btn primary wide">Start Quiz</button>
+
+        <details class="howto">
+          <summary>How to play</summary>
+          <ul>
+            <li>Choose one answer, tick every correct answer, or type the missing word, depending on the question type.</li>
+            <li>Press <b>Submit Answer</b> (or Enter) to lock it in and see feedback. Each correct answer earns 10 points.</li>
+            <li>Every question has its own timer. It pauses while you look at another question. When it hits zero, your current selection is submitted (or marked unanswered).</li>
+            <li>Keys: 1–4 or A–D select options, ← → move between questions, Enter submits.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quiz" class="screen">
+      <div class="card">
+        <div class="topbar">
+          <span id="qCounter" class="counter">Question 1 of 10</span>
+          <span id="qType" class="pill"></span>
+          <button id="soundBtn" class="icon-btn" aria-label="Toggle sound">🔊</button>
+          <span id="timer" class="timer">30s</span>
+        </div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <div class="timebar"><div id="timeBar"></div></div>
+
+        <h2 id="questionText"></h2>
+        <div id="answerArea" class="answers"></div>
+        <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+
+        <div class="nav">
+          <button id="prevBtn" class="btn ghost">Previous</button>
+          <button id="submitBtn" class="btn primary">Submit Answer</button>
+          <button id="nextBtn" class="btn ghost">Next</button>
+        </div>
+        <div class="nav secondary">
+          <button id="quitBtn" class="btn text">Home</button>
+          <button id="restartBtn" class="btn text">Restart</button>
+          <button id="finishBtn" class="btn danger">End Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="results" class="screen">
+      <div class="card center">
+        <h2 id="resultTitle"></h2>
+        <p id="resultMsg" class="muted"></p>
+        <div class="ring">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="54" class="ring-bg"/>
+            <circle cx="60" cy="60" r="54" class="ring-fg" id="ringFg"/>
+          </svg>
+          <div class="ring-text"><span id="pctText">0%</span><small id="levelText"></small></div>
+        </div>
+        <div class="stats">
+          <div><b id="sScore">0</b><span>Score</span></div>
+          <div><b id="sCorrect">0</b><span>Correct</span></div>
+          <div><b id="sWrong">0</b><span>Incorrect</span></div>
+          <div><b id="sSkip">0</b><span>Unanswered</span></div>
+          <div><b id="sAcc">0%</b><span>Accuracy</span></div>
+          <div><b id="sTime">0:00</b><span>Time taken</span></div>
+        </div>
+        <div class="nav">
+          <button id="reviewBtn" class="btn ghost">Review Answers</button>
+          <button id="againBtn" class="btn primary">Play Again</button>
+          <button id="homeBtn" class="btn ghost">Back to Home</button>
+        </div>
+        <div id="review" class="review hidden"></div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
